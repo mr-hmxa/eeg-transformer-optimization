@@ -1,2 +1,2 @@
 # eeg-transformer-optimization
-Transformer-Based EEG Seizure Detection with Comparative Hyperparameter Optimization
+Transformer architecture, Hyperband, BOHB, PSO, APSO, MATLAB implementation aur experimental results.
