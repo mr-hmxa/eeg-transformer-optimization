@@ -1,293 +1,476 @@
-# EEG Transformer Model Evaluation
+# Transformer-Based EEG Seizure Detection Using Optimized Deep Learning Models
 
-## 1. Overview
+## 1. Project Overview
 
-This directory contains MATLAB scripts for evaluating and comparing four optimized Transformer-based deep learning models developed for EEG seizure detection.
+This repository presents a comparative research implementation of Transformer-based deep learning models for epileptic seizure detection using Electroencephalography (EEG) signals.
 
-The evaluation framework focuses on classification performance, prediction errors, and comparative analysis of the following optimization approaches:
+The project investigates the application of different hyperparameter optimization strategies to identify promising configurations of a Transformer-based neural network for binary EEG classification.
 
-- Adaptive Particle Swarm Optimization (APSO)
-- Bayesian Optimization and Hyperband (BOHB)
-- Hyperband Optimization (HBO)
-- Particle Swarm Optimization (PSO)
+Four optimization approaches are implemented and investigated:
 
-The evaluation scripts use trained model artifacts and their associated test datasets to calculate performance measures and generate publication-oriented visualizations.
+1. Adaptive Particle Swarm Optimization (APSO)
+2. Bayesian Optimization and Hyperband (BOHB)
+3. Hyperband Optimization (HBO)
+4. Particle Swarm Optimization (PSO)
 
-## 2. Evaluation Objectives
+The implementations are developed in MATLAB and integrate optimization algorithms with a Transformer-based deep learning architecture.
 
-The primary objectives are:
+The repository also includes model evaluation scripts, performance visualization tools, experimental documentation, and research flowcharts.
 
-- Evaluate the classification performance of optimized Transformer models.
-- Compare actual EEG class labels with model predictions.
-- Generate confusion matrices for individual optimization methods.
-- Calculate Cross-Entropy Test Loss and Absolute Error.
-- Compare the evaluation results across all four optimization approaches.
-- Generate high-resolution figures for research analysis and reporting.
+## 2. Research Objectives
 
-## 3. Evaluation Scripts
+The primary objectives of this research are:
 
-This directory contains two MATLAB evaluation scripts.
+- Develop a Transformer-based deep learning framework for EEG signal classification.
+- Investigate metaheuristic and Bayesian optimization strategies for automated hyperparameter optimization.
+- Explore promising Transformer configurations through different optimization techniques.
+- Compare optimization strategies using consistent model evaluation procedures.
+- Investigate classification performance and prediction-error behavior.
+- Develop a reproducible MATLAB research implementation.
+- Provide documented source code, experimental settings, and research visualizations.
 
-### 3.1 CrossEntropy_AbsoluteError_Analysis.m
+## 3. Proposed Research Framework
 
-This script evaluates the predicted probabilities of the four trained models and compares their Cross-Entropy Test Loss and Absolute Error.
+The overall research workflow consists of the following stages:
 
-**Main operations:**
+1. EEG dataset acquisition.
+2. Signal loading and preprocessing.
+3. Binary classification label assignment.
+4. Dataset preparation and partitioning.
+5. Transformer model development.
+6. Hyperparameter optimization using four optimization strategies.
+7. Candidate model evaluation and selection.
+8. Final Transformer model training.
+9. Performance evaluation and comparative analysis.
+10. Research visualization and reporting.
 
-1. Load the saved Transformer model artifacts.
-2. Generate classification predictions and probability scores.
-3. Extract the actual binary classification labels.
-4. Obtain the predicted probability associated with the seizure class.
-5. Apply probability clamping to avoid numerical issues when calculating logarithmic loss.
-6. Calculate sample-wise Cross-Entropy Loss.
-7. Calculate sample-wise Absolute Error.
-8. Compute overall average Cross-Entropy Test Loss.
-9. Compute overall Mean Absolute Error.
-10. Generate comparative bar graphs and sample-wise error plots.
-11. Export the generated figures as high-resolution PNG files.
+The optimization algorithms search for promising Transformer configurations using their respective optimization mechanisms.
 
-**Evaluation measures:**
+## 4. Optimization Algorithms
 
-Cross-Entropy Loss:
+### 4.1 Adaptive Particle Swarm Optimization (APSO)
 
-\[
-L=-\frac{1}{N}\sum_{i=1}^{N}
-[y_i\log(p_i)+(1-y_i)\log(1-p_i)]
-\]
+APSO is implemented as an adaptive particle-based optimization approach for searching Transformer hyperparameter configurations.
 
-Absolute Error:
+The implementation includes:
 
-\[
-AE_i=|p_i-y_i|
-\]
+- Particle initialization.
+- Hyperparameter decoding.
+- Constraint handling.
+- Fitness evaluation.
+- Personal-best and global-best tracking.
+- Adaptive particle updates.
+- Candidate model comparison.
+- Intermediate result preservation.
 
-Where:
+The current documented experimental configuration uses 10 particles and 6 optimization iterations.
 
-- \(y_i\) represents the actual binary EEG label.
-- \(p_i\) represents the predicted probability of the positive class.
-- \(N\) represents the number of evaluated test samples.
+**Implementation:** `APSO Model with Transformer/`
 
-**Generated visualizations:**
+### 4.2 Bayesian Optimization and Hyperband (BOHB)
 
-- Overall Cross-Entropy Test Loss Comparison
-- Per-Test-Sample Cross-Entropy Loss Comparison
-- Overall Absolute Error Comparison
-- Per-Test-Sample Absolute Error Comparison
+BOHB combines history-guided hyperparameter sampling with Hyperband-based resource allocation.
 
-### 3.2 ConfusionMatrix_Analysis.m
+The implementation includes:
 
-This script generates separate confusion matrices for the four optimized Transformer models.
+- Initial hyperparameter sampling.
+- Transformer candidate evaluation.
+- Optimization history recording.
+- Performance-guided configuration generation.
+- Successive halving.
+- Bracket-level result preservation.
+- Final candidate selection.
 
-A confusion matrix summarizes the relationship between actual and predicted classification labels.
+The predefined search space contains 216 possible hyperparameter combinations.
 
-**Classification categories:**
+**Implementation:** `BOHB Model with Transformer/`
 
-| Class | Label | Description |
-|---|---:|---|
-| Healthy | 0 | Healthy EEG recordings |
-| Seizure | 1 | Epileptic seizure EEG recordings |
+### 4.3 Hyperband Optimization (HBO)
 
-**Main operations:**
+HBO uses bracket-based resource allocation and successive halving to progressively evaluate candidate Transformer configurations.
 
-1. Load the trained model artifacts and corresponding test datasets.
-2. Generate predicted class labels using MATLAB's `classify` function.
-3. Calculate a confusion matrix for each optimization approach.
-4. Visualize actual versus predicted classification categories.
-5. Display the classification counts within individual matrix cells.
-6. Apply consistent figure formatting and visualization settings.
-7. Export each confusion matrix as a high-resolution PNG image.
+The implementation includes:
 
-For a binary classification task, the confusion matrix contains:
+- Random candidate configuration generation.
+- Hyperband bracket initialization.
+- Training-budget allocation.
+- Candidate model evaluation.
+- Successive-halving rounds.
+- Checkpoint and bracket-level saving.
+- Final model selection.
 
-| Metric | Meaning |
-|---|---|
-| True Positive (TP) | Seizure samples correctly classified as seizure |
-| True Negative (TN) | Healthy samples correctly classified as healthy |
-| False Positive (FP) | Healthy samples incorrectly classified as seizure |
-| False Negative (FN) | Seizure samples incorrectly classified as healthy |
+The supplied search space contains 72 possible combinations, with batch size fixed at 8.
 
-**Generated confusion matrices:**
+**Implementation:** `HBO Model with Transformer/`
 
-- BOHB Confusion Matrix
-- HBO Confusion Matrix
-- PSO Confusion Matrix
-- APSO Confusion Matrix
+### 4.4 Particle Swarm Optimization (PSO)
 
-## 4. Evaluated Optimization Methods
+PSO is implemented using MATLAB's `particleswarm` optimization function.
 
-Both scripts support comparative evaluation of the following approaches:
+Each particle represents a candidate Transformer hyperparameter configuration.
 
-| Optimization Method | Description |
-|---|---|
-| APSO | Adaptive Particle Swarm Optimization |
-| BOHB | Bayesian Optimization and Hyperband |
-| HBO | Hyperband Optimization |
-| PSO | Particle Swarm Optimization |
+The implementation includes:
 
-The comparative framework enables the investigation of differences in classification performance and prediction behavior across the optimized Transformer models.
+- Swarm initialization.
+- Lower and upper search boundaries.
+- Candidate configuration decoding.
+- Attention-head compatibility checks.
+- Fitness function evaluation.
+- F1-score-based objective minimization.
+- Best configuration selection.
+- Final Transformer model training.
 
-## 5. Required Input Files
+The current documented configuration uses a swarm size of 10 and a maximum of 6 optimization iterations.
 
-The MATLAB scripts expect the following saved model artifacts:
+**Implementation:** `PSO Model with Transformer/`
+
+## 5. Transformer-Based Deep Learning Architecture
+
+A Transformer-based deep learning model is used for sequence-based EEG classification.
+
+The architecture contains the following principal components:
+
+1. Sequence Input Layer
+2. Fully Connected Projection Layer
+3. Layer Normalization
+4. Multi-Head Self-Attention
+5. Dropout
+6. Residual Connections
+7. Feedforward Neural Network
+8. ReLU Activation
+9. Global Average Pooling
+10. Fully Connected Classification Layer
+11. Softmax Output Layer
+
+The implementation uses configurable model parameters, including hidden dimension, attention heads, feedforward dimension, dropout rate, learning rate, and batch size.
+
+Model training is implemented using MATLAB's Deep Learning Toolbox.
+
+## 6. Dataset Description
+
+The research uses the Bonn EEG Dataset for binary classification of healthy and epileptic seizure EEG recordings.
+
+The dataset is organized into two categories in the MATLAB implementations:
+
+| Category | Label |
+|---|---:|
+| Healthy EEG | 0 |
+| Epileptic Seizure EEG | 1 |
+
+### Dataset Source
+
+University of Pompeu Fabra (UPF):
+
+[Official Bonn EEG Dataset Download Page](https://www.upf.edu/web/ntsa/downloads)
+
+### Dataset Reference
+
+Andrzejak, R. G., Lehnertz, K., Rieke, C., Mormann, F., David, P., & Elger, C. E. (2001).
+
+*Indications of nonlinear deterministic and finite-dimensional structures in time series of brain electrical activity: Dependence on recording region and brain state.*
+
+Physical Review E, 64, 061907.
+
+DOI: https://doi.org/10.1103/PhysRevE.64.061907
+
+### Dataset Organization
+
+The MATLAB implementations expect the dataset to be organized into separate directories:
 
 ```text
-APSO_RESULT_Model4.mat
-HBO_RESULT_01.mat
-PSO_RESULT_S1.mat
-BOHB_RESULT_01_S1.mat
+EEG subset/
+│
+├── healthy/
+│   ├── recording_001.txt
+│   ├── recording_002.txt
+│   └── ...
+│
+└── seizure/
+    ├── recording_001.txt
+    ├── recording_002.txt
+    └── ...
 ```
 
-The loaded MATLAB files must contain the variables required by the evaluation scripts.
+The raw EEG dataset is not included in this repository. Users must obtain it separately from the official dataset source.
 
-These include the trained networks and their associated test datasets.
+### Data Preprocessing
 
-### Expected MATLAB Variables
-
-| Optimization Method | Trained Network | Test Inputs | Test Labels |
-|---|---|---|---|
-| APSO | `net_APSO` | `XTest_APSO` | `YTest_APSO` |
-| BOHB | `net_BOHB` | `XTest_BOHB` | `YTest_BOHB` |
-| HBO | `net_HBO` | `XTest_HBO` | `YTest_HBO` |
-| PSO | `net_PSO` | `XTest_PSO` | `YTest_PSO` |
-
-**Important:** The saved `.mat` files must be available in the MATLAB working directory or on the MATLAB path before executing the evaluation scripts.
-
-The raw EEG dataset is not required to be loaded again when the required trained models and test data are already stored in the saved MATLAB artifacts.
-
-## 6. Output Figures
-
-### Cross-Entropy and Absolute Error Analysis
-
-The output figures include:
-
-- Overall Cross-Entropy Loss Comparison
-- Per-Sample Cross-Entropy Loss
-- Overall Absolute Error Comparison
-- Per-Sample Absolute Error
-
-The current script exports these figures using the filename pattern:
-
-```text
-Figure_*.png
-```
-
-### Confusion Matrix Analysis
-
-The generated confusion matrices are exported as:
-
-```text
-BOHB_ConfusionMatrix.png
-HBO_ConfusionMatrix.png
-PSO_ConfusionMatrix.png
-APSO_ConfusionMatrix.png
-```
-
-### Figure Quality
-
-The visualization scripts use:
-
-- White figure backgrounds
-- Times New Roman typography
-- Consistent model-specific colors
-- 600 DPI figure export
-
-## 7. Software Requirements
-
-The evaluation framework requires:
-
-- MATLAB
-- MATLAB Deep Learning Toolbox for model prediction and classification operations
-- Saved trained Transformer model artifacts
-- Compatible MATLAB data structures and test datasets
-
-MATLAB functions used include:
-
-- `load`
-- `classify`
-- `predict`
-- `confusionmat`
-- `bar`
-- `plot`
-- `imagesc`
-- `text`
-- `exportgraphics`
-
-## 8. How to Run
-
-### Step 1: Obtain the Evaluation Scripts
-
-Download or clone this repository.
-
-### Step 2: Prepare the Model Artifacts
-
-Place the four required `.mat` files in an accessible MATLAB directory.
-
-### Step 3: Configure the MATLAB Working Directory
-
-Open MATLAB and navigate to the directory containing the evaluation scripts and required model artifacts.
-
-Alternatively, add the relevant directories to the MATLAB path.
-
-### Step 4: Run Cross-Entropy and Absolute Error Analysis
-
-Execute:
+The implementations use a configurable sequence-length reduction setting:
 
 ```matlab
-CrossEntropy_AbsoluteError_Analysis
+shrinkfreq = 1041;
 ```
 
-The script generates and exports comparative error-analysis figures.
+The preprocessing procedures include signal loading, sample selection, class-label assignment, dataset shuffling, partitioning, and sequence preparation.
 
-### Step 5: Run Confusion Matrix Analysis
+## 7. Comparative Evaluation Framework
 
-Execute:
+The repository includes MATLAB scripts for evaluating and comparing the four optimized Transformer models.
 
-```matlab
-ConfusionMatrix_Analysis
-```
+The evaluation framework covers:
 
-The script generates separate confusion matrices for APSO, BOHB, HBO, and PSO.
+### Classification Evaluation
 
-## 9. Evaluation and Reproducibility Considerations
+- Confusion Matrix
+- Accuracy
+- Precision
+- Recall
+- F1-Score
 
-For a fair comparison, all four models must be evaluated using:
+### Probability-Based Error Analysis
 
-- The same independent test recordings.
-- Identical actual classification labels.
-- Consistent preprocessing procedures.
-- Consistent sample ordering.
-- The same positive-class definition.
+- Cross-Entropy Loss
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- Mean Absolute Error (MAE)
+- Coefficient of Determination (R²)
+- Absolute Error
 
-The probability column corresponding to the seizure class must be identified using each model's actual class ordering rather than assuming that the second output column always represents seizure.
+R² is calculated as a supplementary measure using predicted probabilities and binary labels.
 
-The test dataset must remain independent of hyperparameter optimization and model selection. If test samples were previously used for validation or optimization, the resulting evaluation must not be presented as an independent test assessment.
+### Visualization
 
-All reported metrics should be calculated from verified predictions and corresponding ground-truth labels.
+The repository includes scripts for:
 
-## 10. Directory Structure
+- Training Accuracy Comparison
+- Training Loss Comparison
+- MSE Comparison
+- RMSE Comparison
+- MAE Comparison
+- R² Comparison
+- Cross-Entropy Loss Comparison
+- Absolute Error Comparison
+- Individual Model Confusion Matrices
+- Sample-Wise Error Analysis
+
+The evaluation scripts and visualization tools are maintained separately from the optimization implementations.
+
+## 8. Repository Structure
+
+The repository is organized into source code, documentation, evaluation tools, visualization scripts, and research results.
 
 ```text
-evaluation/
+eeg-transformer-optimization/
 │
 ├── README.md
 │
-├── CrossEntropy_AbsoluteError_Analysis.m
+├── src/
+│   │
+│   ├── Optimization Models with Transformer/
+│   │   │
+│   │   ├── APSO Model with Transformer/
+│   │   │   ├── README.md
+│   │   │   ├── APSO_Research_Grade.m
+│   │   │   ├── decodeParticle.m
+│   │   │   ├── findWorstTopModelIndex.m
+│   │   │   ├── isBetter.m
+│   │   │   ├── repairHeadConstraint.m
+│   │   │   └── trainTransformerModel.m
+│   │   │
+│   │   ├── BOHB Model with Transformer/
+│   │   │   ├── README.md
+│   │   │   ├── DLT_BOHB_V18.m
+│   │   │   ├── BOHB_Sampler.m
+│   │   │   ├── BOHB_ModelSampler.m
+│   │   │   └── trainTransformerModel.m
+│   │   │
+│   │   ├── HBO Model with Transformer/
+│   │   │   ├── README.md
+│   │   │   ├── DLT_HBP_V15.m
+│   │   │   ├── sampleRandomConfigs.m
+│   │   │   └── trainTransformerModel.m
+│   │   │
+│   │   └── PSO Model with Transformer/
+│   │       ├── README.md
+│   │       ├── DLT_PSO_V18.m
+│   │       ├── fitnessFunction.m
+│   │       └── trainTransformerModel.m
+│   │
+│   ├── evaluation/
+│   │   ├── README.md
+│   │   ├── CrossEntropy_AbsoluteError_Analysis.m
+│   │   └── ConfusionMatrix_Analysis.m
+│   │
+│   └── visualization/
+│       ├── README.md
+│       └── PerformanceMetrics_Visualization.m
 │
-└── ConfusionMatrix_Analysis.m
+├── documentation/
+│   ├── flowcharts/
+│   ├── methodology/
+│   └── experimental-setup/
+│
+└── results/
+    ├── training-curves/
+    ├── performance-metrics/
+    └── confusion-matrices/
 ```
 
-## 11. Research Context
+*Note: The directory tree describes the intended organization. Actual filenames and file extensions should match the files uploaded to GitHub.*
 
-This evaluation framework supports a comparative research investigation of Transformer-based EEG seizure detection models optimized using different optimization strategies.
+## 9. Software Requirements
 
-The resulting evaluation measures and visualizations provide a common framework for investigating classification behavior, prediction errors, and comparative model performance.
+The project uses MATLAB and its optimization and deep learning capabilities.
+
+Required software and toolboxes include:
+
+- MATLAB
+- MATLAB Deep Learning Toolbox
+- MATLAB Global Optimization Toolbox for the PSO implementation
+- A compatible MATLAB release supporting the layers and functions used in the Transformer architecture.
+
+The specific requirements may vary slightly between optimization implementations.
+
+## 10. Execution Instructions
+
+### Step 1: Obtain the Repository
+
+Clone or download the repository:
+
+```bash
+git clone https://github.com/mr-hmxa/eeg-transformer-optimization.git
+```
+
+### Step 2: Obtain the Dataset
+
+Download the Bonn EEG Dataset separately from the official UPF source.
+
+Organize the EEG recordings into the required `healthy` and `seizure` directories.
+
+### Step 3: Configure Dataset Paths
+
+Open the relevant MATLAB main script and update the dataset directory:
+
+```matlab
+datasetPath = 'YOUR_DATASET_DIRECTORY';
+```
+
+Replace the placeholder with the actual local dataset path.
+
+### Step 4: Configure MATLAB
+
+Open the required optimization directory in MATLAB and ensure that all supporting MATLAB function files are accessible through the current working directory or MATLAB path.
+
+### Step 5: Run an Optimization Implementation
+
+Run the corresponding main script:
+
+**APSO**
+```matlab
+APSO_Research_Grade
+```
+
+**BOHB**
+```matlab
+DLT_BOHB_V18
+```
+
+**HBO**
+```matlab
+DLT_HBP_V15
+```
+
+**PSO**
+```matlab
+DLT_PSO_V18
+```
+
+For evaluation and visualization, prepare the required saved model artifacts and run the corresponding scripts in their respective directories.
+
+Execution time depends on dataset configuration, hardware resources, model parameters, and allocated training budgets.
+
+## 11. Computational Reliability and Checkpointing
+
+The optimization experiments involve repeated Transformer training and computationally intensive evaluations.
+
+During experimentation, continuous training sessions could require approximately 8–12 hours. Unexpected system interruptions and laptop shutdowns created a risk of losing intermediate computational progress.
+
+To address this challenge, saving and checkpointing mechanisms were incorporated into the implementations.
+
+These mechanisms preserve important optimization information, intermediate results, and trained model artifacts at designated stages.
+
+The specific checkpointing behavior is documented in the corresponding MATLAB scripts.
+
+## 12. Reproducibility and Evaluation Protocol
+
+For reliable comparative evaluation, maintain consistent:
+
+- Dataset organization.
+- Preprocessing procedures.
+- Training, validation, and test partitions.
+- Classification label definitions.
+- Model evaluation procedures.
+- Test sample ordering.
+
+The validation set should be used for hyperparameter selection and model development.
+
+The independent test set must remain separate from optimization and validation-based model selection and should only be used for final performance evaluation.
+
+Randomized operations should use an appropriate random seed when reproducibility is required.
+
+All comparative results should be generated using the same independent test recordings and verified ground-truth labels.
+
+## 13. Research Flowcharts and Documentation
+
+The repository includes supporting documentation to explain the overall research workflow.
+
+The documentation covers:
+
+- APSO optimization workflow.
+- BOHB optimization workflow.
+- Hyperband optimization workflow.
+- PSO optimization workflow.
+- Transformer architecture workflow.
+- Research methodology.
+- Experimental configuration.
+- Evaluation and visualization procedures.
+
+These resources support methodological transparency and facilitate understanding of the implementations.
+
+## 14. Computational and Data Availability
+
+The MATLAB source implementations and documentation are maintained in this repository.
+
+The original EEG dataset is not redistributed here and must be obtained from its official source.
+
+Large trained-model artifacts, temporary checkpoints, and intermediate data files are not required to execute the source-code organization itself. Where necessary, users should generate or obtain compatible artifacts separately.
+
+## 15. Research Context
+
+This project investigates the use of optimization algorithms to improve the configuration of Transformer-based deep learning models for EEG seizure detection.
+
+By implementing APSO, BOHB, HBO, and PSO within a common research framework, the repository provides a basis for comparative analysis of different hyperparameter optimization strategies.
+
+The accompanying evaluation scripts, visualizations, and methodology documentation support further examination and reproducible development of the research.
+
+## 16. Citation
+
+### Bonn EEG Dataset
+
+If you use the Bonn EEG Dataset in your research, please cite its original publication:
+
+Andrzejak, R. G., Lehnertz, K., Rieke, C., Mormann, F., David, P., & Elger, C. E. (2001). *Indications of nonlinear deterministic and finite-dimensional structures in time series of brain electrical activity: Dependence on recording region and brain state.* Physical Review E, 64, 061907.
+
+https://doi.org/10.1103/PhysRevE.64.061907
+
+### Associated Research Publication
+
+A research manuscript describing the optimization framework associated with this repository has been submitted for publication.
+
+Its complete citation and DOI will be added here once the publication is officially available.
+
+## 17. License and Usage
+
+No specific open-source license is declared in this repository at present.
+
+Please do not assume that the source code, research materials, or associated figures are available for unrestricted redistribution or commercial reuse.
 
 ---
 
 **Project:** Transformer-Based EEG Seizure Detection
 
-**Category:** Model Evaluation and Comparative Analysis
-
 **Programming Language:** MATLAB
 
-**Research Areas:** Deep Learning, EEG Signal Processing, Transformer Networks, Classification Evaluation, and Intelligent Systems.
+**Optimization Methods:** APSO, BOHB, HBO, and PSO
+
+**Research Areas:** Deep Learning, EEG Signal Processing, Transformer Networks, Hyperparameter Optimization, and Intelligent Systems.
