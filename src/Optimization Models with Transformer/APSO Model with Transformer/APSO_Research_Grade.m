@@ -1,14 +1,74 @@
-% ============= APSO-Based Transformer Model Implementation ==============
-% Computational efficiency and training reliability:
-% The original dataset contained approximately 4,000 samples, but training
-% on the full dataset required substantial computational time (approximately
-% 10 days in the initial setup). Therefore, the dataset size was reduced to
-% 1,041 samples to make experimentation more computationally feasible.
+% =========================================================================
+% PROJECT       : Transformer-Based EEG Seizure Detection
+% SCRIPT        : APSO_Research_Grade.m
+% OPTIMIZATION  : Adaptive Particle Swarm Optimization (APSO)
+% LANGUAGE      : MATLAB
 %
-% Periodic checkpointing and result-saving mechanisms were also implemented
-% to preserve intermediate training progress and optimization results during
-% long-running experiments (approximately 8–12 hours), minimizing data loss
-% caused by unexpected system shutdowns or interruptions.
+% DESCRIPTION:
+% This script implements Adaptive Particle Swarm Optimization (APSO)
+% for hyperparameter optimization of a Transformer-based deep learning
+% model designed for binary classification of EEG signals.
+%
+% The implementation employs an adaptive particle-swarm search strategy
+% to explore candidate Transformer configurations and identify promising
+% hyperparameters based on the defined optimization objective.
+%
+% ======================= OPTIMIZATION WORKFLOW ==========================
+% 1. Load and prepare healthy and seizure EEG recordings.
+% 2. Apply the configured sequence-length reduction.
+% 3. Shuffle the dataset and prepare classification labels.
+% 4. Divide the data into the required training and evaluation sets.
+% 5. Initialize the APSO particle population.
+% 6. Decode particle positions into Transformer hyperparameters.
+% 7. Evaluate candidate configurations through Transformer training.
+% 8. Calculate the fitness of candidate solutions.
+% 9. Adapt particle movement during the optimization process.
+% 10. Update personal-best and global-best solutions.
+% 11. Maintain and compare the best-performing candidate models.
+% 12. Preserve intermediate optimization information.
+% 13. Identify the best-performing Transformer configuration.
+%
+% ======================= EXPERIMENTAL CONFIGURATION =====================
+% Dataset Reduction Setting : 1041
+% Training Ratio            : 80:20
+% Number of Particles       : 10
+% Maximum Iterations        : 6
+% Maximum Training Epochs   : 15
+% Number of Top Models      : 4
+%
+% ======================= OPTIMIZED HYPERPARAMETERS =====================
+% Learning Rate
+% Number of Attention Heads
+% Number of Transformer Layers
+% Hidden Dimension
+% Batch Size
+% Dropout Rate
+%
+% Exact search-space boundaries and constraints are defined in the
+% main MATLAB implementation.
+%
+% ======================= SUPPORTING FUNCTIONS ==========================
+% 1. decodeParticle.m
+% 2. findWorstTopModelIndex.m
+% 3. isBetter.m
+% 4. repairHeadConstraint.m
+% 5. trainTransformerModel.m
+%
+% ======================= DATA REQUIREMENTS ==============================
+% The dataset must contain two subdirectories:
+%   - healthy
+%   - seizure
+%
+% Each directory should contain EEG recordings in .txt format.
+% Update datasetPath according to the local dataset directory.
+%
+% ======================= COMPUTATIONAL RELIABILITY ======================
+% Periodic checkpointing and result-saving mechanisms are incorporated
+% to preserve intermediate optimization information during long-running
+% computational experiments and reduce potential data loss caused by
+% unexpected system interruptions.
+%
+% =========================================================================
 clc; clear; close all;
 disp('Started Research-Grade Adaptive PSO (APSO) Hyperparameter Optimization...');
 % Please update the dataset path after then you use this code with no error
